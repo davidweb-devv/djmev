@@ -1,0 +1,737 @@
+:root {
+  /* Night palette: warm darks with cream text */
+  --bg: #120d0b;
+  --tile: #231a16;
+
+  --ink: #f6efe6;
+  --dark: #101713;
+  --muted: #a79a8d;
+
+  /* Green accents */
+  --green: #164E3B;
+  --green-mid: #398568;
+  --green-light: #B5C96B;
+
+  --glass: rgba(34, 26, 22, 0.55);
+  --line: rgba(246, 239, 230, 0.14);
+  --glow: 0.65;
+  --veil: rgba(18, 13, 11, 0.6);
+
+  --grad: linear-gradient(
+    125deg,
+    var(--green),
+    var(--green-mid),
+    var(--green-light)
+  );
+
+  --body: 'Inter', system-ui, -apple-system, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --r-lg: 28px;
+  --wm: clamp(4.5rem, 40vw, 28rem);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =================================
+   RESET & BASE
+================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--green-mid);
+  color: #fff;
+}
+
+/* =================================
+   PHOTO BACKDROP
+================================= */
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background: #120d0b url('bg-portrait.jpg') center / cover no-repeat;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) {
+  .backdrop {
+    background-image: url('bg-landscape.jpg');
+  }
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Layer 1: a flat dark tint so text stays readable */
+.backdrop::before {
+  background: var(--veil);
+}
+
+/* Layer 2: fades the photo into the page colour at top and bottom */
+.backdrop::after {
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    transparent 26%,
+    transparent 60%,
+    var(--bg) 100%
+  );
+}
+
+/* =================================
+   SECTIONS & GENERAL TYPE
+================================= */
+
+.act {
+  min-height: 100svh;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h2 {
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin: 0.6rem 0 1.5rem;
+  max-width: 16ch;
+}
+
+p {
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+  position: relative;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 7rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+}
+
+.hero > .kicker {
+  margin-bottom: 1rem;
+}
+
+/* Vinyl stage */
+
+.stage {
+  position: relative;
+  align-self: center;
+  width: min(76vw, 26rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+}
+
+/* Vinyl record */
+
+.record {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  z-index: 2;
+}
+
+.record::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(57, 133, 104, 0.28),
+    rgba(181, 201, 107, 0.14) 45%,
+    transparent 72%
+  );
+  opacity: var(--glow);
+  pointer-events: none;
+}
+
+/* Vinyl surface */
+
+.disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 0 17%,
+      rgba(255,255,255,0.045) 17.2% 17.5%,
+      transparent 17.8% 28%,
+      rgba(255,255,255,0.035) 28.2% 28.5%,
+      transparent 28.8% 100%
+    ),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      #111 0px,
+      #1b1b1b 1px,
+      #101010 2px,
+      #222 3px
+    );
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.12),
+    0 16px 32px rgba(0,0,0,0.4),
+    inset 0 0 35px rgba(255,255,255,0.06);
+
+  display: grid;
+  place-items: center;
+
+  animation: spin 2.6s linear infinite;
+}
+
+/* Green centre label */
+
+.label {
+  position: relative;
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a5bd79 0%,
+    #5aab87 42%,
+    #398568 75%,
+    #246348 100%
+  );
+
+  box-shadow:
+    0 0 0 2px rgba(0,0,0,0.45),
+    0 0 18px rgba(57,133,104,0.25);
+
+  display: grid;
+  place-items: center;
+}
+
+/* Spindle hole */
+
+.label::after {
+  content: "";
+  position: absolute;
+  width: 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+/* MEV lettering, lifted above the spindle hole */
+
+.label span {
+  font-weight: 800;
+  font-size: clamp(0.8rem, 3.4vw, 1.4rem);
+  letter-spacing: -0.04em;
+  color: #14251b;
+  transform: translateY(-1.5em);
+}
+
+/* Vinyl reflections (these do not spin) */
+
+.shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 25%,
+      rgba(255,255,255,0.09) 42%,
+      rgba(255,255,255,0.015) 49%,
+      transparent 60%
+    ),
+    conic-gradient(
+      from 35deg,
+      transparent 0deg 65deg,
+      rgba(255,255,255,0.13) 95deg,
+      transparent 125deg 250deg,
+      rgba(255,255,255,0.07) 280deg,
+      transparent 310deg
+    );
+
+  mix-blend-mode: screen;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =================================
+   BRAND LOCKUP
+================================= */
+
+.brand-lockup {
+  position: relative;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  z-index: 3;
+}
+
+.dj-type {
+  position: absolute;
+  left: 0.45rem;
+  bottom: calc(100% + 0.25rem);
+
+  font-family: var(--body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.wordmark {
+  position: relative;
+  display: flex;
+
+  font-weight: 800;
+  font-size: var(--wm);
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+
+  margin: 0 0 0.8rem;
+}
+
+.wordmark span {
+  display: inline-block;
+  animation: rise 0.9s var(--spring) both;
+}
+
+.wordmark span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.wordmark span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Hero tagline and button */
+
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 1.2;
+  color: var(--ink);
+  max-width: 25ch;
+}
+
+.tagline span {
+  display: block;
+  color: var(--muted);
+}
+
+.hero .cta {
+  margin-top: 1.5rem;
+}
+
+/* =================================
+   STORY
+================================= */
+
+.story {
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  max-width: 14ch;
+}
+
+/* Hidden until main.js (GSAP) fades them in.
+   If GSAP fails to load, main.js removes the "js" class and they simply show. */
+
+.js .reveal {
+  opacity: 0;
+}
+/* =================================
+   LISTS
+================================= */
+
+.rows {
+  list-style: none;
+  max-width: 48rem;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.lead {
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.main {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.side {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* =================================
+   GALLERY
+================================= */
+
+.strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-mid) transparent;
+}
+
+.frame {
+  flex: 0 0 70vw;
+  max-width: 22rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--tile);
+  border-radius: var(--r-lg);
+  scroll-snap-align: start;
+}
+
+/* =================================
+   FROSTED GLASS & NAVIGATION
+================================= */
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.nav {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  padding: 0.5rem 0.5rem 0.5rem 1.2rem;
+  border-radius: 999px;
+}
+
+.nav-mark {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.nav-btn,
+.cta {
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  background: var(--green-light);
+  color: var(--dark);
+  transition:
+    transform 0.35s var(--spring),
+    filter 0.3s ease;
+}
+
+.nav-btn {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.cta {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 2rem;
+  padding: 1.1rem 2rem;
+  font-size: 0.95rem;
+}
+
+.nav-btn:hover,
+.cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.nav-btn:active,
+.cta:active {
+  transform: scale(0.96);
+}
+
+.nav-btn:focus-visible,
+.cta:focus-visible,
+.top:focus-visible,
+.nav-mark:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 4px;
+}
+
+/* =================================
+   BOOKING SECTION
+================================= */
+
+.afterglow {
+  min-height: 80svh;
+  display: flex;
+  align-items: center;
+}
+
+/* Frosted card that blurs the photo behind it */
+
+.sheet {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: var(--r-lg);
+  max-width: 34rem;
+
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.sheet .kicker {
+  color: var(--green-light);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  padding: var(--pad);
+  padding-bottom: 6rem;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  font-size: 0.85rem;
+}
+
+.top {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top:hover {
+  color: var(--green-light);
+}
+
+/* =================================
+   PHONES (under 600px)
+================================= */
+
+@media (max-width: 600px) {
+  .stage {
+    width: min(76vw, 22rem);
+  }
+
+  .hero {
+    padding-top: 6.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .rows li {
+    grid-template-columns: 3.8rem 1fr auto;
+    gap: 0.6rem;
+  }
+
+  .main {
+    font-size: 0.95rem;
+  }
+
+  .side {
+    font-size: 0.75rem;
+  }
+}
+
+/* =================================
+   DESKTOP
+================================= */
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: 100svh;
+    justify-content: center;
+    padding: 7rem 8vw 5rem;
+  }
+
+   .stage {
+    --stage-size: min(42vw, 34rem);
+
+    position: absolute;
+    right: 8%;
+    /* 40% = where the record's centre sits down the hero. Smaller number = higher. */
+    top: calc(46% - var(--stage-size) / 2);
+    width: var(--stage-size);
+    margin: 0;
+  }
+
+  .brand-lockup {
+    width: 60%;
+  }
+
+  .wordmark {
+    font-size: clamp(10rem, 22vw, 22rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .dj-type {
+    left: 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .tagline {
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    max-width: 22ch;
+  }
+
+  .hero .cta {
+    margin-top: 1.8rem;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+    .stage {
+    --stage-size: 40vw;
+    right: 4%;
+  }
+
+  .wordmark {
+    font-size: 19vw;
+  }
+
+  .brand-lockup {
+    width: 58%;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero {
+    padding-left: 10vw;
+    padding-right: 10vw;
+  }
+
+  .stage {
+    --stage-size: min(42vw, 38rem);
+    right: 10%;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wordmark span,
+  .disc {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
